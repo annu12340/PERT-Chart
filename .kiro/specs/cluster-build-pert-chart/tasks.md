@@ -6,15 +6,15 @@ This implementation plan breaks down the PERT Chart tool development into increm
 
 ## Tasks
 
-- [-] 1. Set up project structure and core interfaces
+- [x] 1. Set up project structure and core interfaces
   - Create React TypeScript project with Vite
   - Install dependencies: Cytoscape.js, Chart.js, React Chart.js 2
   - Set up project directory structure and basic configuration
   - Define core TypeScript interfaces for Task, Team, Project, and enums
   - _Requirements: 1.1, 1.5_
 
-- [ ] 2. Implement core PERT engine and data models
-  - [ ] 2.1 Create task and project data models
+- [x] 2. Implement core PERT engine and data models
+  - [x] 2.1 Create task and project data models
     - Implement Task, Team, Project interfaces with validation
     - Create TaskStatus enum and related type guards
     - Add basic data validation functions
@@ -24,7 +24,7 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 1: Task Creation and Storage**
     - **Validates: Requirements 1.1**
 
-  - [ ] 2.3 Implement dependency validation logic
+  - [x] 2.3 Implement dependency validation logic
     - Create dependency graph validation functions
     - Implement circular dependency detection algorithm
     - Add team existence validation
@@ -35,8 +35,8 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 4: Circular Dependency Prevention**
     - **Validates: Requirements 1.3, 1.4**
 
-- [ ] 3. Build critical path calculation engine
-  - [ ] 3.1 Implement topological sorting algorithm
+- [-] 3. Build critical path calculation engine
+  - [-] 3.1 Implement topological sorting algorithm
     - Create topological sort for task dependencies
     - Calculate task levels and positions
     - Handle edge cases for disconnected tasks
