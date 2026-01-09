@@ -35,14 +35,14 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 4: Circular Dependency Prevention**
     - **Validates: Requirements 1.3, 1.4**
 
-- [-] 3. Build critical path calculation engine
-  - [-] 3.1 Implement topological sorting algorithm
+- [x] 3. Build critical path calculation engine
+  - [x] 3.1 Implement topological sorting algorithm
     - Create topological sort for task dependencies
     - Calculate task levels and positions
     - Handle edge cases for disconnected tasks
     - _Requirements: 2.3_
 
-  - [ ] 3.2 Implement critical path algorithm
+  - [x] 3.2 Implement critical path algorithm
     - Calculate longest path through task network
     - Identify critical path tasks and total duration
     - Generate timeline with start/end dates
@@ -53,14 +53,14 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 13: Critical Path Team Identification**
     - **Validates: Requirements 2.3, 3.4**
 
-- [ ] 4. Create PERT chart visualization component
-  - [ ] 4.1 Set up Cytoscape.js integration
+- [x] 4. Create PERT chart visualization component
+  - [x] 4.1 Set up Cytoscape.js integration
     - Create React wrapper component for Cytoscape.js
     - Configure basic node and edge styling
     - Implement zoom and pan controls
     - _Requirements: 2.1, 2.5_
 
-  - [ ] 4.2 Implement task node rendering
+  - [x] 4.2 Implement task node rendering
     - Create task nodes with name, duration, team, status display
     - Apply team-specific colors and status indicators
     - Add hover tooltips with detailed task information
@@ -70,7 +70,7 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 6: Complete Node Display**
     - **Validates: Requirements 2.1, 2.6**
 
-  - [ ] 4.4 Implement dependency edge visualization
+  - [x] 4.4 Implement dependency edge visualization
     - Draw directed edges between dependent tasks
     - Style edges based on critical path and status
     - Add edge labels for dependency types
@@ -80,8 +80,8 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 7: Dependency Edge Visualization**
     - **Validates: Requirements 2.2**
 
-- [ ] 5. Add interactive features and status updates
-  - [ ] 5.1 Implement task status updates
+- [x] 5. Add interactive features and status updates
+  - [x] 5.1 Implement task status updates
     - Create task editing interface with status dropdown
     - Update task status with validation
     - Refresh visualization when status changes
@@ -92,13 +92,13 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 9: Visual Status Consistency**
     - **Validates: Requirements 1.2, 2.4**
 
-  - [ ] 5.3 Add critical path highlighting
+  - [x] 5.3 Add critical path highlighting
     - Highlight critical path tasks with distinct styling
     - Update highlighting when project structure changes
     - Add toggle for critical path visibility
     - _Requirements: 2.3_
 
-  - [ ] 5.4 Implement color consistency system
+  - [x] 5.4 Implement color consistency system
     - Create centralized color theme for teams and statuses
     - Apply consistent colors across all UI components
     - _Requirements: 5.4_
@@ -107,11 +107,11 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 17: Color Consistency**
     - **Validates: Requirements 5.4**
 
-- [ ] 6. Checkpoint - Ensure PERT chart visualization works
+- [x] 6. Checkpoint - Ensure PERT chart visualization works
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Build dashboard with Chart.js metrics
-  - [ ] 7.1 Create team performance charts
+- [-] 7. Build dashboard with Chart.js metrics
+  - [-] 7.1 Create team performance charts
     - Implement Chart.js bar charts for team completion times
     - Add pie charts for task distribution by team
     - Create line charts for team progress over time

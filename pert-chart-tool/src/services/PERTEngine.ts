@@ -168,8 +168,98 @@ export class PERTEngineImpl implements PERTEngine {
    */
   
   calculateCriticalPath(tasks: Task[]): CriticalPath {
-    // This will be implemented in sub-task 3.2
-    throw new Error('Critical path calculation not yet implemented');
+    if (tasks.length === 0) {
+      throw new Error('Cannot calculate critical path: no tasks provided');
+    }
+
+    // First validate and get topological order
+    const { sortedIds } = this.topologicalSortWithPositions(tasks);
+    const taskMap = new Map<string, Task>();
+    
+    for (const task of tasks) {
+      taskMap.set(task.id, task);
+    }
+
+    // Calculate earliest start times (forward pass)
+    const earliestStart = new Map<string, number>();
+    const earliestFinish = new Map<string, number>();
+    
+    for (const taskId of sortedIds) {
+      const task = taskMap.get(taskId)!;
+      let maxDependencyFinish = 0;
+      
+      // Find the latest finish time of all dependencies
+      for (const depId of task.dependencies) {
+        const depFinish = earliestFinish.get(depId) || 0;
+        maxDependencyFinish = Math.max(maxDependencyFinish, depFinish);
+      }
+      
+      earliestStart.set(taskId, maxDependencyFinish);
+      earliestFinish.set(taskId, maxDependencyFinish + task.duration);
+    }
+
+    // Find project end time (maximum finish time)
+    const projectEndTime = Math.max(...Array.from(earliestFinish.values()));
+    
+    // Calculate latest start times (backward pass)
+    const latestStart = new Map<string, number>();
+    const latestFinish = new Map<string, number>();
+    
+    // Initialize latest times for tasks with no successors
+    for (const taskId of sortedIds) {
+      const task = taskMap.get(taskId)!;
+      const hasSuccessors = tasks.some(t => t.dependencies.includes(taskId));
+      
+      if (!hasSuccessors) {
+        latestFinish.set(taskId, projectEndTime);
+        latestStart.set(taskId, projectEndTime - task.duration);
+      }
+    }
+    
+    // Work backwards through the sorted tasks
+    for (let i = sortedIds.length - 1; i >= 0; i--) {
+      const taskId = sortedIds[i];
+      const task = taskMap.get(taskId)!;
+      
+      if (!latestFinish.has(taskId)) {
+        // Find minimum latest start time of all successors
+        let minSuccessorStart = projectEndTime;
+        
+        for (const otherTask of tasks) {
+          if (otherTask.dependencies.includes(taskId)) {
+            const successorStart = latestStart.get(otherTask.id) || projectEndTime;
+            minSuccessorStart = Math.min(minSuccessorStart, successorStart);
+          }
+        }
+        
+        latestFinish.set(taskId, minSuccessorStart);
+        latestStart.set(taskId, minSuccessorStart - task.duration);
+      }
+    }
+
+    // Identify critical path tasks (where earliest = latest times)
+    const criticalTaskIds: string[] = [];
+    
+    for (const taskId of sortedIds) {
+      const earlyStart = earliestStart.get(taskId) || 0;
+      const lateStart = latestStart.get(taskId) || 0;
+      
+      // Task is critical if it has zero slack (early start = late start)
+      if (Math.abs(earlyStart - lateStart) < 0.001) { // Use small epsilon for floating point comparison
+        criticalTaskIds.push(taskId);
+      }
+    }
+
+    // Calculate project timeline
+    const startDate = new Date();
+    const endDate = new Date(startDate.getTime() + projectEndTime * 24 * 60 * 60 * 1000); // Convert days to milliseconds
+
+    return {
+      taskIds: criticalTaskIds,
+      totalDuration: projectEndTime,
+      startDate,
+      endDate
+    };
   }
 
   validateDependencies(tasks: Task[]): ValidationResult {
@@ -178,8 +268,22 @@ export class PERTEngineImpl implements PERTEngine {
   }
 
   calculateProjectTimeline(tasks: Task[]): Timeline {
-    // This will be implemented in sub-task 3.2
-    throw new Error('Project timeline calculation not yet implemented');
+    if (tasks.length === 0) {
+      const now = new Date();
+      return {
+        startDate: now,
+        endDate: now,
+        totalDuration: 0
+      };
+    }
+
+    const criticalPath = this.calculateCriticalPath(tasks);
+    
+    return {
+      startDate: criticalPath.startDate,
+      endDate: criticalPath.endDate,
+      totalDuration: criticalPath.totalDuration
+    };
   }
 
   getTaskPositions(tasks: Task[]): NodePosition[] {
