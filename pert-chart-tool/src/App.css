@@ -19,9 +19,182 @@
 }
 
 .app-header p {
-  margin: 0.5rem 0 0 0;
+  margin: 0.5rem 0 1rem 0;
   opacity: 0.9;
   font-size: 1.1rem;
+}
+
+/* Responsive header adjustments */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .app-header p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 1rem;
+  }
+  
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .app-header p {
+    font-size: 0.9rem;
+  }
+}
+
+/* View Navigation */
+.view-navigation {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Project Selector */
+.project-selector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-selector label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.project-dropdown {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #374151;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  min-width: 200px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-dropdown:hover {
+  background: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.project-dropdown:focus {
+  outline: none;
+  background: white;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.simulate-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.simulate-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.simulate-button:active {
+  transform: translateY(1px);
+}
+
+/* Mobile project selector adjustments */
+@media (max-width: 768px) {
+  .project-selector {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .project-dropdown {
+    min-width: 100%;
+  }
+  
+  .simulate-button {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-selector label {
+    font-size: 0.8rem;
+  }
+  
+  .project-dropdown,
+  .simulate-button {
+    font-size: 0.8rem;
+    padding: 0.75rem;
+  }
+}
+
+.nav-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  touch-action: manipulation; /* Better touch interaction */
+  min-height: 44px; /* Minimum touch target size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-button.active {
+  background: white;
+  color: #667eea;
+  border-color: white;
+}
+
+.nav-button.active:hover {
+  background: #f8fafc;
+}
+
+/* Mobile navigation adjustments */
+@media (max-width: 480px) {
+  .view-navigation {
+    gap: 0.25rem;
+  }
+  
+  .nav-button {
+    flex: 1;
+    font-size: 0.8rem;
+    padding: 0.75rem 0.5rem;
+  }
 }
 
 .app-main {
@@ -36,6 +209,31 @@
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   padding: 2rem;
+}
+
+/* Responsive main content */
+@media (max-width: 768px) {
+  .app-main {
+    padding: 1rem;
+  }
+  
+  .app-content {
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 0.5rem;
+  }
+  
+  .app-content {
+    padding: 1rem;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+  }
 }
 
 .welcome-screen {
@@ -62,4 +260,20 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive chart section */
+@media (max-width: 768px) {
+  .chart-section {
+    margin-top: 1rem;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-section {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
 }

@@ -19,6 +19,8 @@ export interface Task {
   startDate?: Date;
   endDate?: Date;
   progress: number; // 0-100
+  expectedDuration?: number; // expected duration in days for threshold comparison
+  actualStartDate?: Date; // when task actually started
 }
 
 export interface Team {
@@ -78,6 +80,8 @@ export interface ChartSettings {
   showDurations: boolean;
   highlightCriticalPath: boolean;
   layoutDirection: 'horizontal' | 'vertical';
+  highlightOverdueTasks: boolean;
+  durationThresholdPercentage: number; // percentage over expected duration to highlight (default 20%)
 }
 
 export interface AppState {

@@ -209,3 +209,73 @@ export function createProject(
     updatedAt: now
   };
 }
+
+/**
+ * Checks if a task exceeds its expected duration threshold
+ */
+export function isTaskOverdue(task: Task, thresholdPercentage: number = 20): boolean {
+  // If no expected duration is set, use the original duration as expected
+  const expectedDuration = task.expectedDuration || task.duration;
+  
+  // Calculate threshold duration (expected + threshold percentage)
+  const thresholdDuration = expectedDuration * (1 + thresholdPercentage / 100);
+  
+  // For completed tasks, check if actual duration exceeded threshold
+  if (task.status === TaskStatus.COMPLETED) {
+    return task.duration > thresholdDuration;
+  }
+  
+  // For in-progress tasks, check if current duration exceeds threshold
+  if (task.status === TaskStatus.IN_PROGRESS && task.actualStartDate) {
+    const currentDate = new Date();
+    const daysSinceStart = Math.ceil((currentDate.getTime() - task.actualStartDate.getTime()) / (1000 * 60 * 60 * 24));
+    return daysSinceStart > thresholdDuration;
+  }
+  
+  // For tasks with end dates, check if they're past due
+  if (task.endDate && task.status !== TaskStatus.COMPLETED) {
+    const currentDate = new Date();
+    return currentDate > task.endDate;
+  }
+  
+  return false;
+}
+
+/**
+ * Gets all overdue tasks from a project
+ */
+export function getOverdueTasks(tasks: Task[], thresholdPercentage: number = 20): Task[] {
+  return tasks.filter(task => isTaskOverdue(task, thresholdPercentage));
+}
+
+/**
+ * Calculates bottleneck risk for a task based on duration and dependencies
+ */
+export function calculateBottleneckRisk(task: Task, allTasks: Task[], thresholdPercentage: number = 20): 'low' | 'medium' | 'high' {
+  const isOverdue = isTaskOverdue(task, thresholdPercentage);
+  const dependentTasks = allTasks.filter(t => t.dependencies.includes(task.id));
+  const dependentCount = dependentTasks.length;
+  
+  // High risk: overdue task with many dependents
+  if (isOverdue && dependentCount >= 3) {
+    return 'high';
+  }
+  
+  // Medium risk: overdue task with some dependents, or non-overdue with many dependents
+  if ((isOverdue && dependentCount >= 1) || (!isOverdue && dependentCount >= 5)) {
+    return 'medium';
+  }
+  
+  // Low risk: everything else
+  return 'low';
+}
+
+/**
+ * Gets tasks that are potential bottlenecks
+ */
+export function getBottleneckTasks(tasks: Task[], thresholdPercentage: number = 20): Task[] {
+  return tasks.filter(task => {
+    const risk = calculateBottleneckRisk(task, tasks, thresholdPercentage);
+    return risk === 'high' || risk === 'medium';
+  });
+}

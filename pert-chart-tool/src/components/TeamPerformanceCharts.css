@@ -1,0 +1,97 @@
+.team-performance-charts {
+  padding: 1.5rem;
+  background: var(--surface-color);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.team-performance-charts h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.chart-container {
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+  min-height: 250px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .charts-grid {
+    gap: 1.5rem;
+  }
+  
+  .chart-container {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .chart-wide {
+    grid-column: 1;
+  }
+  
+  .team-performance-charts {
+    padding: 1rem;
+  }
+  
+  .chart-container {
+    min-height: 250px;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-performance-charts {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  
+  .team-performance-charts h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+  
+  .chart-container {
+    min-height: 200px;
+    padding: 0.5rem;
+  }
+  
+  .chart-wide {
+    min-height: 180px;
+  }
+}
+
+/* Chart container loading state */
+.chart-container:empty::before {
+  content: 'Loading chart...';
+  color: var(--text-secondary);
+  font-style: italic;
+}

@@ -110,8 +110,8 @@ This implementation plan breaks down the PERT Chart tool development into increm
 - [x] 6. Checkpoint - Ensure PERT chart visualization works
   - Ensure all tests pass, ask the user if questions arise.
 
-- [-] 7. Build dashboard with Chart.js metrics
-  - [-] 7.1 Create team performance charts
+- [x] 7. Build dashboard with Chart.js metrics
+  - [x] 7.1 Create team performance charts
     - Implement Chart.js bar charts for team completion times
     - Add pie charts for task distribution by team
     - Create line charts for team progress over time
@@ -122,7 +122,7 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 12: Team Metrics Completeness**
     - **Validates: Requirements 3.1, 3.3**
 
-  - [ ] 7.3 Implement project overview dashboard
+  - [x] 7.3 Implement project overview dashboard
     - Create overall completion percentage display
     - Add active tasks list with team assignments
     - Show blocked/overdue task highlights
@@ -134,7 +134,7 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 16: Blocked Task Highlighting**
     - **Validates: Requirements 4.1, 4.2, 4.4**
 
-- [ ] 8. Implement data persistence and management
+- [-] 8. Implement data persistence and management
   - [ ] 8.1 Create local storage persistence
     - Implement auto-save functionality for project changes
     - Add project loading and restoration on app startup
@@ -156,8 +156,8 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 20: Export Data Completeness**
     - **Validates: Requirements 6.3, 6.4**
 
-- [ ] 9. Add advanced features and polish
-  - [ ] 9.1 Implement responsive design
+- [-] 9. Add advanced features and polish
+  - [x] 9.1 Implement responsive design
     - Make interface work on desktop and tablet devices
     - Optimize chart layouts for different screen sizes
     - Add mobile-friendly touch interactions
@@ -196,7 +196,7 @@ This implementation plan breaks down the PERT Chart tool development into increm
     - **Property 5: Task Status Validation**
     - **Validates: Requirements 1.5**
 
-- [ ] 11. Final checkpoint - Ensure all functionality works
+- [-] 11. Final checkpoint - Ensure all functionality works
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

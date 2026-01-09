@@ -293,6 +293,20 @@ export const PERTChart: React.FC<PERTChartProps> = ({
   useEffect(() => {
     if (!containerRef.current || cyRef.current) return;
 
+    // Determine responsive node sizes based on screen width
+    const getResponsiveNodeSize = () => {
+      const width = window.innerWidth;
+      if (width <= 480) {
+        return { width: '60px', height: '45px', fontSize: '10px', maxWidth: '55px' };
+      } else if (width <= 768) {
+        return { width: '70px', height: '50px', fontSize: '11px', maxWidth: '65px' };
+      } else {
+        return { width: '80px', height: '60px', fontSize: '12px', maxWidth: '70px' };
+      }
+    };
+
+    const nodeSize = getResponsiveNodeSize();
+
     const cy = cytoscape({
       container: containerRef.current,
       style: [
@@ -304,15 +318,15 @@ export const PERTChart: React.FC<PERTChartProps> = ({
             'text-valign': 'center',
             'text-halign': 'center',
             'color': '#333',
-            'font-size': '12px',
+            'font-size': nodeSize.fontSize,
             'font-weight': 'bold',
-            'width': '80px',
-            'height': '60px',
+            'width': nodeSize.width,
+            'height': nodeSize.height,
             'shape': 'roundrectangle',
             'border-width': '2px',
             'border-color': '#666',
             'text-wrap': 'wrap',
-            'text-max-width': '70px',
+            'text-max-width': nodeSize.maxWidth,
           }
         },
         {
@@ -354,13 +368,13 @@ export const PERTChart: React.FC<PERTChartProps> = ({
         {
           selector: 'edge',
           style: {
-            'width': 2,
+            'width': window.innerWidth <= 768 ? 1.5 : 2,
             'line-color': CHART_COLORS.edge.default,
             'target-arrow-color': CHART_COLORS.edge.default,
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             'label': 'data(label)',
-            'font-size': '10px',
+            'font-size': window.innerWidth <= 768 ? '9px' : '10px',
             'text-rotation': 'autorotate',
           }
         },
@@ -369,7 +383,7 @@ export const PERTChart: React.FC<PERTChartProps> = ({
           style: {
             'line-color': CHART_COLORS.criticalPath.edge,
             'target-arrow-color': CHART_COLORS.criticalPath.edge,
-            'width': 3,
+            'width': window.innerWidth <= 768 ? 2.5 : 3,
           }
         },
         {
@@ -394,12 +408,42 @@ export const PERTChart: React.FC<PERTChartProps> = ({
       panningEnabled: true,
       boxSelectionEnabled: false,
       selectionType: 'single',
+      // Enhanced touch support
+      touchTapThreshold: 8,
+      desktopTapThreshold: 4,
     });
 
     cyRef.current = cy;
     setupEventHandlers(cy);
 
+    // Handle window resize for responsive updates
+    const handleResize = () => {
+      if (cyRef.current) {
+        const newNodeSize = getResponsiveNodeSize();
+        cyRef.current.style()
+          .selector('node')
+          .style({
+            'width': newNodeSize.width,
+            'height': newNodeSize.height,
+            'font-size': newNodeSize.fontSize,
+            'text-max-width': newNodeSize.maxWidth,
+          })
+          .update();
+        
+        cyRef.current.style()
+          .selector('edge')
+          .style({
+            'width': window.innerWidth <= 768 ? 1.5 : 2,
+            'font-size': window.innerWidth <= 768 ? '9px' : '10px',
+          })
+          .update();
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+
     return () => {
+      window.removeEventListener('resize', handleResize);
       if (cyRef.current) {
         cyRef.current.destroy();
         cyRef.current = null;

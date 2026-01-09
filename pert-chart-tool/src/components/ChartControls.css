@@ -246,4 +246,68 @@
     width: 100%;
     justify-content: center;
   }
+  
+  .toggle-control {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .toggle-label {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-controls-panel {
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .controls-section {
+    margin-bottom: 12px;
+  }
+  
+  .controls-section h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .zoom-controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  
+  .zoom-button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .zoom-level {
+    font-size: 12px;
+    min-width: 40px;
+  }
+  
+  .toggle-slider {
+    width: 40px;
+    height: 22px;
+  }
+  
+  .toggle-slider::before {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .toggle-control input[type="checkbox"]:checked + .toggle-slider::before {
+    transform: translateX(18px);
+  }
+  
+  .toggle-label {
+    font-size: 12px;
+  }
+  
+  .layout-button {
+    padding: 12px;
+    font-size: 13px;
+  }
 }
